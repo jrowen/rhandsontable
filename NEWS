@@ -7,6 +7,8 @@ rhandsontable 0.3.10
 
 * Handle empty datasets when `useTypes = FALSE` (#395)
 
+* `hot_to_r()` works for a matrix without column names (#359)
+
 * Fix CSV export of tables with empty cells (#437)
 
 * Show the datepicker above 'shiny' modal dialogs (#370)

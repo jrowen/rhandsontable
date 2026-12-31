@@ -115,7 +115,8 @@ toR = function(data, changes, params, ...) {
     }
   }
 
-  if (ncol(out) != length(colHeaders))
+  # a matrix may have no column names
+  if (!is.null(colHeaders) && ncol(out) != length(colHeaders))
     colHeaders = genColHeaders(changes, colHeaders)
 
   if (nrow(out) != length(rowHeaders) && !is.null(rowHeaders))
