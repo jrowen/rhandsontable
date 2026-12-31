@@ -1,3 +1,18 @@
+rhandsontable 0.3.10
+-------------------------
+
+* Format `Date` columns with `format()` so they keep the month/day/year format in R >= 4.3 (#431)
+
+* Fix an error with `POSIXct` columns when `useTypes = FALSE`
+
+* Handle empty datasets when `useTypes = FALSE` (#395)
+
+* Fix CSV export of tables with empty cells (#437)
+
+* Show the datepicker above 'shiny' modal dialogs (#370)
+
+* Documentation fixes (#368, #440)
+
 rhandsontable 0.3.8
 -------------------------
 

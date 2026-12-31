@@ -1,7 +1,7 @@
 Package: rhandsontable
 Type: Package
 Title: Interface to the 'Handsontable.js' Library
-Version: 0.3.9
+Version: 0.3.10
 Authors@R: c(
   person("Jonathan", "Owen", email = "jonathanro@gmail.com",
          role = c("aut", "cre", "cph")),
@@ -43,7 +43,8 @@ Suggests:
     shiny (>= 0.13),
     miniUI (>= 0.1.1),
     rstudioapi (>= 0.6),
-    htmltools
+    htmltools,
+    testthat
 VignetteBuilder: knitr
+RoxygenNote: 7.1.1
 Encoding: UTF-8
-Config/roxygen2/version: 8.0.0

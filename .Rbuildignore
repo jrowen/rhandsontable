@@ -7,3 +7,4 @@ README.md
 docs$
 inst/examples$
 ^.bumpversion.cfg$
+^cran-comments\.md$

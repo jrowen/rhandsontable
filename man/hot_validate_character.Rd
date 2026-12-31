@@ -11,8 +11,7 @@ hot_validate_character(hot, cols, choices, allowInvalid = FALSE)
 
 \item{cols}{vector of column names or indices}
 
-\item{choices}{a vector of acceptable numeric choices. It will be evaluated
-after min and max if specified.}
+\item{choices}{a vector of acceptable choices.}
 
 \item{allowInvalid}{logical specifying whether invalid data will be
 accepted. Invalid data cells will be color red.}

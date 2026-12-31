@@ -71,7 +71,7 @@ rhandsontable <- function(data, colHeaders, rowHeaders, comments = NULL,
       "cbind",
       structure(
         lapply(seq_len(ncol(data)), function(x){
-          if(class(data[, x]) == "Date") {
+          if(inherits(data[, x], "Date")) {
             format(data[, x], format = "%m/%d/%Y")
           } else {
             as.character(data[, x])
