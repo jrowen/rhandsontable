@@ -52,10 +52,12 @@ rhandsontable <- function(data, colHeaders, rowHeaders, comments = NULL,
 
   rClass = class(data)
   if ("matrix" %in% rClass) {
-    rColClasses = class(data[1, 1])
+    rColClasses = class(data[0])
   } else {
     rColClasses = lapply(data, class)
     rColClasses[grepl("factor", rColClasses)] = "factor"
+    # a character column may have more classes, e.g. glue
+    rColClasses[vapply(data, is.character, NA)] = "character"
   }
 
   if ("tbl_df" %in% rClass) {
@@ -271,7 +273,7 @@ hot_context_menu = function(hot, allowRowEdit = TRUE, allowColEdit = TRUE,
             "are defined.  Set useTypes = FALSE in rhandsontable to enable column ",
             "edits.")
 
-  if (is.null(hot$x$contextMenu$items))
+  if (!is.list(hot$x$contextMenu))
     opts = list()
   else
     opts = hot$x$contextMenu$items
@@ -568,7 +570,15 @@ hot_cell = function(hot, row, col, comment = NULL, readOnly = NULL) {
 
   hot$x$cell = c(hot$x$cell, list(cell))
 
-  if (!is.null(comment)) hot = hot %>% hot_table(enableComments = TRUE)
+  if (!is.null(comment)) {
+    hot$x$comments = TRUE
+    # keep the other menu settings, the menu may also be disabled
+    menu = hot$x$contextMenu
+    if (is.list(menu) && is.null(menu$items$commentsAddEdit))
+      hot$x$contextMenu$items = c(menu$items, list(
+        hsep6 = list(name = "---------"), commentsAddEdit = list(),
+        commentsRemove = list()))
+  }
 
   hot
 }
