@@ -52,6 +52,7 @@ HTMLWidgets.widget({
       instance.hot.params = x;
       // updateSettings keeps the old borders (see #336)
       instance.hot.getPlugin('customBorders').clearBorders();
+      x.customBorders = x.customBorders || false;
       instance.hot.updateSettings(x);
     } else {  // create new instance
       if (x.debug && x.debug > 0) {
