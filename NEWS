@@ -13,6 +13,21 @@ rhandsontable 0.3.10
 
 * Show the datepicker above 'shiny' modal dialogs (#370)
 
+* `hot_to_r()` keeps the row names when several rows are added, pasted, removed or
+  restored before the table is rendered again (#312, #316)
+
+* A comment in `hot_cell()` no longer resets the context menu and `stretchH` (#334)
+
+* Custom borders are replaced when the table is rendered again (#343)
+
+* Draw the table when its container is shown or resized (#374)
+
+* Adding an empty row to a table without rows is no longer reported as a changed cell (#373)
+
+* `hot_to_r()` works for 'glue' columns (#394)
+
+* `rhandsontable()` accepts a matrix without rows or columns (#409)
+
 * Documentation fixes (#368, #440)
 
 rhandsontable 0.3.8

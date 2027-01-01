@@ -60,6 +60,12 @@ HTMLWidgets.widget({
 
       instance.hot = new Handsontable(el, x);
 
+      // minSpareRows may have added rows
+      if (x.rRowHeaders) {
+        var named = [].concat(x.rRowHeaders).length;
+        addRowNames(x, named, instance.hot.countSourceRows() - named);
+      }
+
       this.afterChangeCallback(x);
       this.afterCellMetaCallback(x);
       this.afterRowAndColChange(x);
@@ -83,6 +89,10 @@ HTMLWidgets.widget({
   },
 
   resize: function(el, width, height, instance) {
+
+    if (instance.hot) {
+      instance.hot.render();
+    }
 
   },
 
@@ -238,9 +248,13 @@ HTMLWidgets.widget({
 
   afterRowAndColChange: function(x) {
 
-    x.afterCreateRow = function(ind, ct) {
+    x.afterCreateRow = function(ind, ct, source) {
 
       if (HTMLWidgets.shinyMode) {
+
+        var removed = this.removedRowNames || [];
+        addRowNames(this.params, ind, ct,
+                    source === 'UndoRedo.undo' ? removed.pop() : []);
 
         if (this.params && this.params.columns) {
           for(var i = 0, colCount = this.countCols(); i < colCount ; i++) {
@@ -261,9 +275,18 @@ HTMLWidgets.widget({
       }
     };
 
-    x.afterRemoveRow = function(ind, ct) {
+    x.afterRemoveRow = function(ind, ct, rows, source) {
 
       if (HTMLWidgets.shinyMode) {
+        if (this.params && this.params.rRowHeaders) {
+          this.params.rRowHeaders = [].concat(this.params.rRowHeaders);
+          var names = this.params.rRowHeaders.splice(ind, ct);
+          // undo of a removal gives the rows their names back
+          if (source !== 'UndoRedo.undo') {
+            this.removedRowNames = (this.removedRowNames || []).concat([names]);
+          }
+        }
+
         if (this.params && this.params.debug) {
           if (this.params.debug > 0) {
             console.log("afterRemoveRow: Shiny.onInputChange: " + this.rootElement.id);
@@ -339,6 +362,21 @@ HTMLWidgets.widget({
   }
 
 });
+
+// shiny may only see the last of several events, so the row names that
+// hot_to_r uses are updated here
+function addRowNames(params, ind, ct, old) {
+  if (!params || !params.rRowHeaders) return;
+
+  var names = [].concat(params.rRowHeaders);
+  for (var i = 0, nm = 1; i < ct; i++) {
+    while (names.indexOf(String(nm)) > -1) nm++;
+    var name = old && old[i];
+    if (name === undefined || names.indexOf(name) > -1) name = String(nm);
+    names.splice(ind + i, 0, name);
+  }
+  params.rRowHeaders = names;
+}
 
 function generateHeatmapData(colId) {
 

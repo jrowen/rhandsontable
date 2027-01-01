@@ -119,8 +119,9 @@ toR = function(data, changes, params, ...) {
   if (!is.null(colHeaders) && ncol(out) != length(colHeaders))
     colHeaders = genColHeaders(changes, colHeaders)
 
-  if (nrow(out) != length(rowHeaders) && !is.null(rowHeaders))
-    rowHeaders = genRowHeaders(changes, rowHeaders)
+  # rhandsontable.js keeps the row names in step with the rows
+  if (nrow(out) != length(rowHeaders))
+    rowHeaders = NULL
 
   colnames(out) = colHeaders
   rownames(out) = rowHeaders
@@ -166,22 +167,5 @@ genColHeaders <- function(changes, colHeaders) {
     c(colHeaders, new_cols)[order(c(seq_along(colHeaders), inds - 0.5))]
   } else {
     stop("Change no recognized:", changes$event)
-  }
-}
-
-genRowHeaders <- function(changes, rowHeaders) {
-  if(changes$event %in% c("afterCreateRow", "afterRemoveRow")) {
-    inds = seq(changes$ind + 1, length.out = changes$ct)
-    if (changes$event == "afterCreateRow") {
-      # prevent duplicates
-      nm = 1
-      while (nm %in% rowHeaders) {
-        nm = nm + 1
-      }
-      c(head(rowHeaders, inds - 1), nm,
-        tail(rowHeaders, length(rowHeaders) - inds + 1))
-    } else if (changes$event == "afterRemoveRow") {
-      rowHeaders[-inds]
-    }
   }
 }
